@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Arthi R, a passionate Frontend Developer, UI/UX Enthusiast, and CSE Student. Specializing in HTML, CSS, JavaScript, Java, Python, and MySQL.">
+    <meta name="keywords" content="Arthi R, Frontend Developer, Web Developer Portfolio, Computer Science Engineer, UI/UX Design, HTML, CSS, JavaScript, Java, Python, MySQL">
+    <meta name="author" content="Arthi R">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthir.dev/">
+    <meta property="og:title" content="Arthi R | Frontend Developer & CSE Engineer">
+    <meta property="og:description" content="Explore Arthi R's modern portfolio, displaying creative frontend projects, responsive designs, and technical achievements.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Arthi R | Frontend Developer & CSE Engineer">
+    <meta property="twitter:description" content="Explore Arthi R's modern portfolio, displaying creative frontend projects, responsive designs, and technical achievements.">
+
+    <title>Arthi R | Frontend Developer & CSE Student Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="custom-cursor-dot" class="custom-cursor-dot"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <span class="logo-tag">&lt;</span><span class="logo-name">Arthi.R</span><span class="logo-tag"> /&gt;</span>
+            </div>
+            <div class="loader-bar-container">
+                <div id="loader-progress-bar" class="loader-progress-bar"></div>
+            </div>
+            <div class="loader-status">
+                <span class="status-text">Initializing digital universe...</span>
+                <span id="loader-percent" class="loader-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="main-header">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" id="nav-logo-link">
+                <span class="logo-tag">&lt;</span><span class="logo-name">Arthi</span><span class="logo-tag"> /&gt;</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu-bar">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav-link active" id="nav-link-about"><i class="fa-regular fa-user"></i> About</a></li>
+                    <li><a href="#skills" class="nav-link" id="nav-link-skills"><i class="fa-solid fa-code"></i> Skills</a></li>
+                    <li><a href="#projects" class="nav-link" id="nav-link-projects"><i class="fa-solid fa-laptop-code"></i> Projects</a></li>
+                    <li><a href="#certificates" class="nav-link" id="nav-link-certificates"><i class="fa-regular fa-id-card"></i> Credentials</a></li>
+                    <li><a href="#timeline" class="nav-link" id="nav-link-timeline"><i class="fa-regular fa-calendar-days"></i> Journey</a></li>
+                    <li><a href="#contact" class="nav-link" id="nav-link-contact"><i class="fa-regular fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                    <i class="fa-solid fa-moon icon-dark"></i>
+                    <i class="fa-solid fa-sun icon-light"></i>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background Canvas Particles -->
+    <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section full-screen">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+            <div class="container hero-container">
+                <div class="hero-text-content">
+                    <span class="hero-welcome font-fira" id="hero-welcome-badge">Hi, welcome to my space</span>
+                    <h1 class="hero-title">
+                        I am <span class="highlight-text name-glow">Arthi R</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        <span id="typewriter-text" class="typewriter-text"></span><span class="typewriter-cursor">|</span>
+                    </h2>
+                    <p class="hero-description">
+                        An engineering student building fast, interactive, and beautifully crafted frontend interfaces. Merging clean architectures with premium UI elements for the ultimate user experience.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary" id="hero-cta-projects">
+                            <span>View Projects</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary" id="hero-cta-contact">
+                            <span>Contact Me</span>
+                            <i class="fa-regular fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image-content">
+                    <div class="avatar-container">
+                        <div class="avatar-glow-ring"></div>
+                        <div class="avatar-glow-ring-2"></div>
+                        <div class="avatar-card-glass">
+                            <img src="assets/arthi_photo.jpg" alt="Arthi R Portrait" class="avatar-img" id="hero-avatar-image">
+                        </div>
+                        <div class="avatar-floating-badge badge-1">
+                            <i class="fa-brands fa-react text-cyan"></i>
+                        </div>
+                        <div class="avatar-floating-badge badge-2">
+                            <i class="fa-brands fa-js-square text-yellow"></i>
+                        </div>
+                        <div class="avatar-floating-badge badge-3">
+                            <i class="fa-brands fa-python text-purple"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#about" class="scroll-down-indicator" id="scroll-down-indicator-btn" aria-label="Scroll to About Me section">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="scroll-text">Scroll Down</span>
+            </a>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="about-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">01. Identity</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-info-card glass-card">
+                        <div class="card-glow"></div>
+                        <div class="info-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="file-name font-fira">arthi_bio.json</span>
+                        </div>
+                        <div class="info-body">
+                            <h3 class="info-name">Arthi R</h3>
+                            <h4 class="info-role highlight-text">Final Year Computer Science & Engineering Student</h4>
+                            <p class="info-desc">
+                                Passionate Frontend Developer with extensive knowledge in Java, HTML, CSS, JavaScript, Python, UI/UX Design, and MySQL. Interested in creating user-friendly, modern, and responsive web applications with excellent user experiences.
+                            </p>
+                            <p class="info-sub-desc">
+                                I love bridging the gap between design and development by writing clean code and establishing intuitive user interactions. Currently engineering projects that solve real-world complexities.
+                            </p>
+                            
+                            <div class="personal-details-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label font-fira">Education:</span>
+                                    <span class="detail-value">B.E. Computer Science & Engg</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label font-fira">Interest:</span>
+                                    <span class="detail-value">Creative Frontend Development & UI/UX</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stats-card glass-card scroll-reveal" data-delay="100">
+                            <div class="stats-icon-wrapper">
+                                <i class="fa-solid fa-laptop-code text-cyan"></i>
+                            </div>
+                            <div class="stats-content">
+                                <span class="stats-number" id="stat-frontend-skills" data-target="90">0</span><span class="stats-plus">%</span>
+                                <p class="stats-label">Frontend Skills</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-card glass-card scroll-reveal" data-delay="200">
+                            <div class="stats-icon-wrapper">
+                                <i class="fa-solid fa-wand-magic-sparkles text-coral"></i>
+                            </div>
+                            <div class="stats-content">
+                                <span class="stats-number" id="stat-uiux-knowledge" data-target="85">0</span><span class="stats-plus">%</span>
+                                <p class="stats-label">UI/UX Knowledge</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-card glass-card scroll-reveal" data-delay="300">
+                            <div class="stats-icon-wrapper">
+                                <i class="fa-solid fa-diagram-project text-purple"></i>
+                            </div>
+                            <div class="stats-content">
+                                <span class="stats-number" id="stat-project-exp" data-target="5">0</span><span class="stats-plus">+</span>
+                                <p class="stats-label">Projects Built</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-card glass-card scroll-reveal" data-delay="400">
+                            <div class="stats-icon-wrapper">
+                                <i class="fa-solid fa-trophy text-yellow"></i>
+                            </div>
+                            <div class="stats-content">
+                                <span class="stats-number" id="stat-hackathon-part" data-target="4">0</span><span class="stats-plus">x</span>
+                                <p class="stats-label">Hackathons Run</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">02. Stack</span>
+                    <h2 class="section-title">Technical Expertise</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="skills-wrapper">
+                    
+                    <!-- Category: Frontend -->
+                    <div class="skills-category-card glass-card">
+                        <div class="category-header">
+                            <i class="fa-solid fa-display text-cyan"></i>
+                            <h3>Frontend Web</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">HTML5</span>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 95%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">CSS3 / Vanilla CSS</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 90%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">JavaScript (ES6+)</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 85%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Programming -->
+                    <div class="skills-category-card glass-card">
+                        <div class="category-header">
+                            <i class="fa-solid fa-code text-purple"></i>
+                            <h3>Programming</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Java</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 80%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Python</span>
+                                    <span class="skill-percentage">75%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 75%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Database -->
+                    <div class="skills-category-card glass-card">
+                        <div class="category-header">
+                            <i class="fa-solid fa-database text-coral"></i>
+                            <h3>Database</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">MySQL</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Design -->
+                    <div class="skills-category-card glass-card">
+                        <div class="category-header">
+                            <i class="fa-solid fa-bezier-curve text-yellow"></i>
+                            <h3>Design</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">UI Design</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">UX Design</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="--width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Tools -->
+                    <div class="skills-category-card glass-card full-width-card">
+                        <div class="category-header">
+                            <i class="fa-solid fa-screwdriver-wrench text-cyan"></i>
+                            <h3>Tools & Ecosystem</h3>
+                        </div>
+                        <div class="tools-grid">
+                            <div class="tool-tag"><i class="fa-solid fa-square-code"></i> VS Code</div>
+                            <div class="tool-tag"><i class="fa-brands fa-git-alt"></i> Git</div>
+                            <div class="tool-tag"><i class="fa-brands fa-github"></i> GitHub</div>
+                            <div class="tool-tag"><i class="fa-solid fa-robot"></i> AI Tools</div>
+                            <div class="tool-tag"><i class="fa-solid fa-cubes"></i> Figma</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">03. Works</span>
+                    <h2 class="section-title">Projects</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="projects-grid">
+                    
+                    <!-- Featured Project: Library Management System -->
+                    <div class="project-card glass-card featured-project scroll-reveal" data-delay="100">
+                        <div class="project-image-wrapper">
+                            <img src="assets/library_system.png" alt="Library Management System Dashboard" class="project-img" id="project-img-library">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-type font-fira text-cyan">Featured Development</span>
+                            <h3 class="project-name">Library Management System</h3>
+                            <p class="project-description">
+                                Developed an interactive, glassmorphism-themed Library Management System dashboard to organize books, register and authorize system users, keep issue/return logs, and check catalog status dynamically. Optimizes management workflow and enhances search indexes.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Java</span>
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#" class="project-link btn-demo" id="project-demo-library"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/aarthiraghu716-maker" target="_blank" class="project-link btn-github" id="project-git-library"><i class="fa-brands fa-github"></i> Github</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Crypto Tracker Dashboard -->
+                    <div class="project-card glass-card scroll-reveal" data-delay="200">
+                        <div class="project-image-wrapper">
+                            <img src="assets/crypto_dashboard.png" alt="Crypto Portfolio Tracker" class="project-img" id="project-img-crypto">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-type font-fira text-purple">Frontend Engineering</span>
+                            <h3 class="project-name">Crypto Portfolio Tracker</h3>
+                            <p class="project-description">
+                                A high-end responsive cryptocurrency analytics web dashboard featuring glassmorphic charting, dark theme switches, custom lists, and interactive asset calculators.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">Vanilla CSS</span>
+                                <span class="tag">JS ES6</span>
+                                <span class="tag">ChartJS</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#" class="project-link btn-demo" id="project-demo-crypto"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                                <a href="https://github.com/aarthiraghu716-maker" target="_blank" class="project-link btn-github" id="project-git-crypto"><i class="fa-brands fa-github"></i> Github</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="certificates-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">04. Credentials</span>
+                    <h2 class="section-title">Certificates</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="certificates-grid">
+                    
+                    <!-- Certificate 1 -->
+                    <div class="certificate-card glass-card scroll-reveal" data-delay="100">
+                        <div class="cert-icon-wrapper">
+                            <i class="fa-solid fa-award text-cyan"></i>
+                        </div>
+                        <h3 class="cert-title">Hackathon Participation</h3>
+                        <p class="cert-issuer font-fira">National Technical Symposium</p>
+                        <p class="cert-description">
+                            Issued for successful solution presentation during the National Web Hackathon competition, solving real-world challenges with responsive front-end designs.
+                        </p>
+                        <a href="#" class="cert-btn font-fira" id="cert-link-hackathon">View Credential <i class="fa-solid fa-chevron-right"></i></a>
+                    </div>
+
+                    <!-- Certificate 2 -->
+                    <div class="certificate-card glass-card scroll-reveal" data-delay="200">
+                        <div class="cert-icon-wrapper">
+                            <i class="fa-solid fa-certificate text-purple"></i>
+                        </div>
+                        <h3 class="cert-title">Technical Event Certificate</h3>
+                        <p class="cert-issuer font-fira">College CSE Department</p>
+                        <p class="cert-description">
+                            Recognized for active participation, coordination, and frontend execution in tech quizzes, UI designing challenges, and clean programming paradigms.
+                        </p>
+                        <a href="#" class="cert-btn font-fira" id="cert-link-technical">View Credential <i class="fa-solid fa-chevron-right"></i></a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="timeline-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">05. Timeline</span>
+                    <h2 class="section-title">Educational Journey</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item left scroll-reveal" data-delay="100">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass-card">
+                            <span class="timeline-date font-fira text-cyan">2023 - 2027 (Expected)</span>
+                            <h3 class="timeline-title">Bachelor of Engineering</h3>
+                            <h4 class="timeline-subtitle highlight-text">Computer Science and Engineering</h4>
+                            <p class="timeline-details">
+                                Currently pursuing final year as an active engineering student. Acquiring core competencies in software engineering, database management, algorithms, and advanced frontend practices.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item right scroll-reveal" data-delay="200">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass-card">
+                            <span class="timeline-date font-fira text-purple">2025 - Present</span>
+                            <h3 class="timeline-title">Specialization in Web Technologies</h3>
+                            <h4 class="timeline-subtitle highlight-text">Self-Driven Coding & UI/UX Design</h4>
+                            <p class="timeline-details">
+                                Dedicated deep dive into CSS preprocessors, JS modular structures, interactive systems, Figma prototype mockups, and client-side validation logic.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="achievements-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">06. Milestones</span>
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="achievements-grid">
+                    
+                    <!-- Achievement 1 -->
+                    <div class="achievement-card glass-card scroll-reveal" data-delay="100">
+                        <div class="achieve-badge-circle text-yellow">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="achieve-title">Hackathon Competitor</h3>
+                        <p class="achieve-text">
+                            Participated in national level hackathons, collaborating in high-pressure environments to build full working frontend applications within 36 hours.
+                        </p>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="achievement-card glass-card scroll-reveal" data-delay="200">
+                        <div class="achieve-badge-circle text-cyan">
+                            <i class="fa-solid fa-code-fork"></i>
+                        </div>
+                        <h3 class="achieve-title">Technical Event Lead</h3>
+                        <p class="achieve-text">
+                            Secured winning ranks and organized student tech challenges, managing registration sites and coordinating code challenges in college department events.
+                        </p>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="achievement-card glass-card scroll-reveal" data-delay="300">
+                        <div class="achieve-badge-circle text-coral">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="achieve-title">Continuous Learning</h3>
+                        <p class="achieve-text">
+                            Successfully earned certifications for modern frontend systems, responsive layout standards, and advanced database integration schemas.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge font-fira">07. Connect</span>
+                    <h2 class="section-title">Contact Me</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="contact-grid">
+                    
+                    <!-- Contact Info Panel -->
+                    <div class="contact-info-panel glass-card">
+                        <div class="info-intro">
+                            <h3>Let's build something epic together!</h3>
+                            <p>
+                                I am currently looking for frontend development internships, trainee roles, or junior positions. If you have an opportunity or just want to connect, feel free to drop a message!
+                            </p>
+                        </div>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fa-solid fa-envelope text-cyan"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <span class="label">Email Me</span>
+                                    <a href="mailto:aarthiraghu716@gmail.com" class="value" id="contact-email-link">aarthiraghu716@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fa-solid fa-phone text-purple"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <span class="label">Call Me</span>
+                                    <a href="tel:+918838172499" class="value" id="contact-phone-link">+91 8838172499</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fa-solid fa-location-dot text-coral"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <span class="label">Location</span>
+                                    <span class="value">Tamil Nadu, India</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="social-links-wrapper">
+                            <h4>Follow My Digital Footprints</h4>
+                            <div class="social-icons">
+                                <a href="https://github.com/aarthiraghu716-maker" target="_blank" class="social-icon-btn github" id="social-git" aria-label="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://linkedin.com" target="_blank" class="social-icon-btn linkedin" id="social-link" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="mailto:aarthiraghu716@gmail.com" class="social-icon-btn email" id="social-mail" aria-label="Send Email"><i class="fa-solid fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-card glass-card">
+                        <form id="contact-form" class="contact-form" action="#" method="POST">
+                            <div class="form-group">
+                                <input type="text" id="form-name" name="name" required placeholder=" " class="form-input">
+                                <label for="form-name" class="form-label">Your Name</label>
+                                <span class="input-line"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="email" id="form-email" name="email" required placeholder=" " class="form-input">
+                                <label for="form-email" class="form-label">Your Email</label>
+                                <span class="input-line"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="text" id="form-subject" name="subject" required placeholder=" " class="form-input">
+                                <label for="form-subject" class="form-label">Subject</label>
+                                <span class="input-line"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <textarea id="form-message" name="message" required placeholder=" " class="form-textarea"></textarea>
+                                <label for="form-message" class="form-label">Your Message</label>
+                                <span class="input-line"></span>
+                            </div>
+
+                            <button type="submit" id="form-submit-btn" class="btn btn-primary form-submit-btn">
+                                <span>Send Message</span>
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Form Status Message -->
+                        <div id="form-status" class="form-status-modal hidden">
+                            <div class="status-modal-content">
+                                <div class="success-icon">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <h3>Message Transmitted!</h3>
+                                <p>Thank you for reaching out. I'll get back to you shortly.</p>
+                                <button id="status-close-btn" class="btn btn-secondary">Close</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Action Button / Back to Top -->
+    <button id="back-to-top-btn" class="back-to-top-btn" aria-label="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Elegant Footer -->
+    <footer class="footer-section">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#hero" class="footer-logo" id="footer-logo-link">
+                    <span class="logo-tag">&lt;</span><span class="logo-name">Arthi.R</span><span class="logo-tag"> /&gt;</span>
+                </a>
+                <p>Engineering premium frontend experiences, one pixel at a time.</p>
+            </div>
+            
+            <div class="footer-links">
+                <ul>
+                    <li><a href="#about" id="footer-link-about">About</a></li>
+                    <li><a href="#skills" id="footer-link-skills">Skills</a></li>
+                    <li><a href="#projects" id="footer-link-projects">Projects</a></li>
+                    <li><a href="#contact" id="footer-link-contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Arthi R. All rights reserved.</p>
+                <p class="design-credit">Designed & Coded with <i class="fa-solid fa-heart text-coral"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
